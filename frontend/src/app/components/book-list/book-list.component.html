@@ -1,0 +1,96 @@
+<!-- Book List Component Template -->
+<div class="book-list-container">
+  <!-- Page Header -->
+  <div class="page-header">
+    <h1>📚 Book Library</h1>
+    <button class="btn btn-primary" (click)="navigateToAddBook()">+ Add New Book</button>
+  </div>
+
+  <!-- Success Message -->
+  <div *ngIf="successMessage" class="alert alert-success">
+    {{ successMessage }}
+    <button class="close-btn" (click)="dismissSuccess()">×</button>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="errorMessage" class="alert alert-error">
+    {{ errorMessage }}
+    <button class="close-btn" (click)="dismissError()">×</button>
+  </div>
+
+  <!-- Loading Indicator -->
+  <div *ngIf="loading" class="loading-container">
+    <div class="spinner"></div>
+    <p>Loading books...</p>
+  </div>
+
+  <!-- Books Table -->
+  <div *ngIf="!loading" class="books-section">
+    <div *ngIf="books.length === 0" class="empty-state">
+      <p>📖 No books found. Start by adding a new book!</p>
+      <button class="btn btn-primary" (click)="navigateToAddBook()">Add Your First Book</button>
+    </div>
+
+    <div *ngIf="books.length > 0">
+      <div class="books-table-wrapper">
+        <table class="books-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Title</th>
+              <th>Author</th>
+              <th>ISBN</th>
+              <th>Publication Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let book of paginatedBooks" class="book-row">
+              <td>{{ book.id }}</td>
+              <td class="title-cell">{{ book.title }}</td>
+              <td>{{ book.author }}</td>
+              <td class="isbn-cell">{{ book.isbn }}</td>
+              <td>{{ formatDate(book.publicationDate) }}</td>
+              <td class="actions-cell">
+                <button 
+                  class="btn btn-sm btn-secondary" 
+                  (click)="navigateToEditBook(book.id!)">
+                  ✏️ Edit
+                </button>
+                <button 
+                  class="btn btn-sm btn-danger" 
+                  (click)="deleteBook(book.id!, book.title)">
+                  🗑️ Delete
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination Controls -->
+      <div class="pagination" *ngIf="totalPages > 1">
+        <button 
+          class="btn btn-secondary" 
+          (click)="previousPage()" 
+          [disabled]="currentPage === 1">
+          ← Previous
+        </button>
+        <span class="page-info">
+          Page {{ currentPage }} of {{ totalPages }}
+        </span>
+        <button 
+          class="btn btn-secondary" 
+          (click)="nextPage()" 
+          [disabled]="currentPage === totalPages">
+          Next →
+        </button>
+      </div>
+
+      <!-- Books Summary -->
+      <div class="summary">
+        <p>Total Books: <strong>{{ books.length }}</strong></p>
+      </div>
+    </div>
+  </div>
+</div>

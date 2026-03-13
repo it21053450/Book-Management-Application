@@ -1,0 +1,30 @@
+<!-- App Component Template -->
+<div class="app-container">
+  <!-- Navigation Header -->
+  <header class="app-header">
+    <div class="header-content">
+      <div class="logo">
+        <h1>📚 Book Manager</h1>
+      </div>
+      <nav class="navigation">
+        <a routerLink="/" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          Library
+        </a>
+        <a routerLink="/add-book" class="nav-link" routerLinkActive="active">
+          + Add Book
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="app-main">
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <p>&copy; Book Management Application. All rights reserved.</p>
+    <p>Built with Angular and ASP.NET Core</p>
+  </footer>
+</div>

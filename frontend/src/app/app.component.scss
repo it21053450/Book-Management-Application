@@ -1,0 +1,141 @@
+/* App Component Styles */
+
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* App Header */
+.app-header {
+  background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+  color: white;
+  padding: 0;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.logo h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* Navigation */
+.navigation {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+.nav-link {
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1rem;
+  padding: 8px 15px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.nav-link:hover {
+  color: white;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav-link.active {
+  color: white;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-bottom: 3px solid #3498db;
+}
+
+/* Main Content */
+.app-main {
+  flex: 1;
+  padding: 20px 0;
+  background-color: #f8f9fa;
+}
+
+/* App Footer */
+.app-footer {
+  background-color: #34495e;
+  color: rgba(255, 255, 255, 0.8);
+  text-align: center;
+  padding: 30px 20px;
+  border-top: 1px solid #2c3e50;
+  margin-top: auto;
+}
+
+.app-footer p {
+  margin: 8px 0;
+  font-size: 0.95rem;
+}
+
+.app-footer p:first-child {
+  font-weight: 500;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .header-content {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  .logo h1 {
+    font-size: 1.5rem;
+  }
+
+  .navigation {
+    justify-content: center;
+  }
+
+  .app-main {
+    padding: 15px 0;
+  }
+
+  .app-footer {
+    padding: 20px 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-content {
+    padding: 12px 15px;
+  }
+
+  .logo h1 {
+    font-size: 1.3rem;
+  }
+
+  .navigation {
+    gap: 15px;
+    font-size: 0.9rem;
+  }
+
+  .nav-link {
+    padding: 6px 10px;
+  }
+}

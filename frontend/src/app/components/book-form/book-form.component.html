@@ -1,0 +1,107 @@
+<!-- Book Form Component Template -->
+<div class="book-form-container">
+  <!-- Page Header -->
+  <div class="form-header">
+    <h1>{{ isEditMode ? '✏️ Edit Book' : '➕ Add New Book' }}</h1>
+    <p class="subtitle">{{ isEditMode ? 'Update the book details' : 'Fill in the details to add a new book to the library' }}</p>
+  </div>
+
+  <!-- Success Message -->
+  <div *ngIf="successMessage" class="alert alert-success">
+    ✓ {{ successMessage }}
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="errorMessage" class="alert alert-error">
+    ✕ {{ errorMessage }}
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-container">
+    <div class="spinner"></div>
+    <p>Processing...</p>
+  </div>
+
+  <!-- Book Form -->
+  <form [formGroup]="bookForm" (ngSubmit)="onSubmit()" *ngIf="!loading" class="book-form">
+    <!-- Title Field -->
+    <div class="form-group">
+      <label for="title">📖 Book Title</label>
+      <input
+        type="text"
+        id="title"
+        formControlName="title"
+        placeholder="Enter the book title (3-500 characters)"
+        class="form-control"
+        [class.is-invalid]="hasError('title', 'required') || hasError('title', 'minlength') || hasError('title', 'maxlength')"
+      />
+      <div *ngIf="hasError('title', 'required') || hasError('title', 'minlength') || hasError('title', 'maxlength')" class="error-message">
+        {{ getErrorMessage('title') }}
+      </div>
+      <small class="form-hint">Required. Minimum 3 characters.</small>
+    </div>
+
+    <!-- Author Field -->
+    <div class="form-group">
+      <label for="author">👤 Author</label>
+      <input
+        type="text"
+        id="author"
+        formControlName="author"
+        placeholder="Enter the author name (2-300 characters)"
+        class="form-control"
+        [class.is-invalid]="hasError('author', 'required') || hasError('author', 'minlength') || hasError('author', 'maxlength')"
+      />
+      <div *ngIf="hasError('author', 'required') || hasError('author', 'minlength') || hasError('author', 'maxlength')" class="error-message">
+        {{ getErrorMessage('author') }}
+      </div>
+      <small class="form-hint">Required. Minimum 2 characters.</small>
+    </div>
+
+    <!-- ISBN Field -->
+    <div class="form-group">
+      <label for="isbn">📚 ISBN</label>
+      <input
+        type="text"
+        id="isbn"
+        formControlName="isbn"
+        placeholder="Enter the ISBN (e.g., 978-3-16-148410-0)"
+        class="form-control"
+        [class.is-invalid]="hasError('isbn', 'required') || hasError('isbn', 'pattern')"
+      />
+      <div *ngIf="hasError('isbn', 'required') || hasError('isbn', 'pattern')" class="error-message">
+        {{ getErrorMessage('isbn') }}
+      </div>
+      <small class="form-hint">Required. Enter a valid ISBN-10 or ISBN-13.</small>
+    </div>
+
+    <!-- Publication Date Field -->
+    <div class="form-group">
+      <label for="publicationDate">📅 Publication Date</label>
+      <input
+        type="date"
+        id="publicationDate"
+        formControlName="publicationDate"
+        class="form-control"
+        [class.is-invalid]="hasError('publicationDate', 'required') || hasError('publicationDate', 'futureDate')"
+      />
+      <div *ngIf="hasError('publicationDate', 'required') || hasError('publicationDate', 'futureDate')" class="error-message">
+        {{ getErrorMessage('publicationDate') }}
+      </div>
+      <small class="form-hint">Required. Cannot be a future date.</small>
+    </div>
+
+    <!-- Form Actions -->
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" [disabled]="loading">
+        {{ isEditMode ? '💾 Update Book' : '➕ Add Book' }}
+      </button>
+      <button type="button" class="btn btn-secondary" (click)="cancel()" [disabled]="loading">
+        ← Back to Library
+      </button>
+      <button type="button" class="btn btn-outline" (click)="resetForm()" [disabled]="loading">
+        🔄 Reset
+      </button>
+    </div>
+  </form>
+</div>
